@@ -303,3 +303,10 @@ Se agregó Dependabot para npm de backend, npm de frontend y GitHub Actions. En 
 La primera corrida CodeQL del PR marcó dos alertas altas: la validación de email usaba un regex con backtracking potencialmente costoso, y `/health` consultaba la base sin límite de frecuencia. Se reemplazó la validación por operaciones lineales sobre la cadena, se agregó `express-rate-limit` a `/health` (60 solicitudes por minuto) y un test con entradas malformadas y largas. La suite volvió a superar el umbral. El nuevo escaneo de CodeQL y su check de seguridad terminaron verdes en la corrida enlazada arriba.
 
 Dependabot ya abrió PRs desde `main`; #30 actualiza `pg` a 8.23.1 y su CI pasó. **Pendiente obligatorio:** integrar un PR Dependabot con autorización; cuentas/proyectos Sentry y sus DSN; evento real y tabla de uso; monitor externo con DOWN/UP y pausa; tarjeta del Project derivada de un dato observado; release `v9.0.0`. Sin esos datos no se inventan métricas ni incidente. La IA ayudó a configurar las capas; se verificaron la API de GitHub, CodeQL y los builds, pero aún falta observar producción.
+
+## Preparación del final — 9/12/2026
+
+- **Runner self-hosted:** GitHub había borrado automáticamente la registración de `photomatch-local` por inactividad (el log local del 14/11 lo informa: la Mac estaba suspendida y el runner no se conectaba). Se respaldó la configuración anterior y se volvió a registrar con el mismo nombre y la etiqueta `photomatch`; quedó `online`.
+- **QA y PROD:** los seis contenedores estaban detenidos. Se iniciaron sin recrearlos; los volúmenes `photomatch-qa_data` y `photomatch-prod_data` conservaron sus datos y ambos `/health` respondieron `ok` con PostgreSQL conectado.
+- **Corrida completa:** este cambio entra por PR a `main` para ejecutar la cadena completa (builds, GHCR, QA, integración, E2E y aprobación de PROD) antes de la mesa.
+- **Uso de IA:** un asistente de IA diagnosticó el runner y el entorno y redactó esta sección; se verificó con la API de GitHub, `docker ps` y `/health`.
